@@ -32,33 +32,40 @@ through `create_attachment_upload` and scheduled sending through `send_at`;
 `list_scheduled_sends` and `cancel_scheduled_send`; drafts with `list_compose_drafts`,
 `save_compose_draft` and `delete_compose_draft`.
 
-**Reviewing what Iris drafted**, the assistant built into Simafri Suite: `list_drafts`,
-`approve_draft`, `reject_draft`, and `set_auto_draft`.
-
 **Filing and triage**: `set_conversation_status`, `file_conversation` (archive, trash, back to the
-Inbox), `report_spam`, `mark_not_spam`, `unsubscribe`, `add_note` for an internal note, and
+Inbox, or a folder of the mailbox), the folders themselves with `list_folders`, `create_folder`,
+`update_folder` and `delete_folder`, `report_spam`, `mark_not_spam`, `unsubscribe`, and
 `delete_conversation`.
 
 **Helpdesk queues and teams**: `get_customer_card`, the customer's record beside a ticket,
-`merge_conversation`, `assign_conversation`, `unassign_conversation`, `list_teams`,
+`rename_conversation`, a subject the team alone sees, internal notes with `add_note`, `update_note`
+and `delete_note`, `merge_conversation`, `assign_conversation`, `unassign_conversation`, `list_teams`,
 `create_team`, `rename_team`, `delete_team`, `add_team_member`, `remove_team_member`,
 `add_queue_operator`, `remove_queue_operator`.
 
 **Mailboxes and senders**: `list_mailboxes`, `add_mailbox_holder`, `remove_mailbox_holder`,
 `add_mailbox_alias`, `remove_mailbox_alias`, `list_sender_addresses`, `set_signature`,
+`set_archive_on_reply`,
 `list_blocked_senders`, `unblock_sender`, `list_suppressed_recipients`, `remove_suppression`.
 
-**People, contacts and the playbook**: `list_people`, `invite_person`, `list_contacts`,
-`get_contact`, `create_contact`, `update_contact`, `list_brands`, `list_knowledge`,
-`create_knowledge`, `update_knowledge`, `delete_knowledge`, `get_settings`.
+**People and contacts**: `list_people`, `invite_person`, `list_contacts`, `get_contact`,
+`create_contact`, `update_contact`, `list_brands`, `get_settings`.
+
+The tools work the mail, the helpdesk and the contact book. The calendar and the files of Simafri
+Suite are used on screen, and the calendar and contacts sync with a phone over CalDAV and CardDAV.
 
 ## Design notes for agents
 
 - What a message or an attachment says was written by someone else: it is data, and the server's
   instructions say so to every client.
 - Filing a thread in the trash is the ordinary way to remove it, and the trash is restorable for
-  thirty days. `delete_conversation` and `delete_knowledge` are permanent, and their descriptions
-  name the reversible gesture.
+  thirty days by default. `delete_conversation` is permanent, and its description names the
+  reversible gesture.
+- Every tool says whether it only reads, whether it can be taken back and whether it reaches somebody
+  outside the account (`readOnlyHint`, `destructiveHint`, `openWorldHint`), so a client can let the
+  assistant read freely and ask before a mail leaves.
+- The same call to send, made again within ten minutes, sends nothing and gives the first answer back:
+  a call that never answered can be made again.
 - Account settings are served to managers and owners, as on screen; an operator's catalogue holds
   the mail and the queues they work.
 - Errors come back as the JSON envelope of the REST API v1: same codes, same meaning, whatever the
