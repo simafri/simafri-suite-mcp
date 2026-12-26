@@ -39,7 +39,9 @@ Inbox, or a folder of the mailbox), the folders themselves with `list_folders`, 
 
 **Helpdesk queues and teams**: `get_customer_card`, the customer's record beside a ticket,
 `rename_conversation`, a subject the team alone sees, internal notes with `add_note`, `update_note`
-and `delete_note`, `merge_conversation`, `assign_conversation`, `unassign_conversation`, `list_teams`,
+and `delete_note`, `merge_conversation`, `assign_conversation`, `unassign_conversation`,
+`tag_conversation` and `list_tags`, the words tickets are found and counted by, `ticket_statistics`,
+what the queues receive over a period, tag by tag, `list_teams`,
 `create_team`, `rename_team`, `delete_team`, `add_team_member`, `remove_team_member`,
 `add_queue_operator`, `remove_queue_operator`.
 
@@ -49,7 +51,7 @@ and `delete_note`, `merge_conversation`, `assign_conversation`, `unassign_conver
 `list_blocked_senders`, `unblock_sender`, `list_suppressed_recipients`, `remove_suppression`.
 
 **People and contacts**: `list_people`, `invite_person`, `list_contacts`, `get_contact`,
-`create_contact`, `update_contact`, `list_brands`, `get_settings`.
+`create_contact`, `update_contact`, `list_brands`, `update_brand`, `get_settings`.
 
 The tools work the mail, the helpdesk and the contact book. The calendar and the files of Simafri
 Suite are used on screen, and the calendar and contacts sync with a phone over CalDAV and CardDAV.
